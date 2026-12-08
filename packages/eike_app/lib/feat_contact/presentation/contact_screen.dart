@@ -73,106 +73,95 @@ class const _EinsatznachsorgeteamCard({
         ),
         icon: const Icon(Icons.edit),
       ),
-      child: Column(
-        spacing: EikeTheme.verticalComponentSpacingMedium,
-        children: [
-          Text(
-            "Wenn du dich in einer akuten Krise befindest oder sofort Hilfe benötigst, wende dich bitte an die Telefonseelsorge oder den Notruf.",
-            style: TextStyle(color: context.colors.onSurface),
-          ),
-          Card(
-            color: context.colors.surfaceContainerLowest,
-            child: Padding(
-              padding: EikeTheme.cardPadding,
-              child: Column(
-                crossAxisAlignment: .center,
+      child: Card(
+        color: context.colors.surfaceContainerLowest,
+        child: Padding(
+          padding: EikeTheme.cardPadding,
+          child: Column(
+            crossAxisAlignment: .center,
+            children: [
+              Text(
+                teamName?.isNotEmpty == true ? (teamName?.value ?? '') : "Team",
+                style: context.textTheme.titleLarge?.copyWith(
+                  color: context.colors.primary,
+                  fontWeight: .bold,
+                ),
+              ),
+              const SizedBox(
+                height: EikeTheme.verticalComponentSpacingSmall,
+              ),
+              Row(
+                spacing: EikeTheme.horizontalComponentSpacingMedium,
                 children: [
-                  Text(
-                    teamName?.isNotEmpty == true
-                        ? (teamName?.value ?? '')
-                        : "Team",
-                    style: context.textTheme.titleLarge?.copyWith(
-                      color: context.colors.primary,
-                      fontWeight: .bold,
+                  Expanded(
+                    child: Text(
+                      (phone == null || phone!.isEmpty)
+                          ? 'Keine Telefonnummer hinterlegt'
+                          : (phone?.value ?? ''),
+                      style: (phone == null || phone?.isEmpty == true)
+                          ? context.textTheme.labelLarge?.copyWith(
+                              fontStyle: .italic,
+                            )
+                          : context.textTheme.bodyLarge,
                     ),
                   ),
-                  const SizedBox(
-                    height: EikeTheme.verticalComponentSpacingSmall,
-                  ),
-                  Row(
-                    spacing: EikeTheme.horizontalComponentSpacingMedium,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          (phone == null || phone!.isEmpty)
-                              ? 'Keine Telefonnummer hinterlegt'
-                              : (phone?.value ?? ''),
-                          style: (phone == null || phone?.isEmpty == true)
-                              ? context.textTheme.labelLarge?.copyWith(
-                                  fontStyle: .italic,
-                                )
-                              : context.textTheme.bodyLarge,
-                        ),
-                      ),
-                      IconButton.filled(
-                        onPressed: (phone == null || phone?.isEmpty == true)
-                            ? null
-                            : () {
-                                if (phone case TeamContactPhone phone) {
-                                  BlocProvider.of<UrlLauncherBloc>(
-                                    context,
-                                  ).add(
-                                    .onLaunchUrl(
-                                      Uri(scheme: 'tel', path: phone.value),
-                                    ),
-                                  );
-                                }
-                              },
-                        icon: const Icon(Icons.phone_rounded),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    spacing: EikeTheme.horizontalComponentSpacingMedium,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          (email == null || email!.isEmpty)
-                              ? 'Keine Email hinterlegt'
-                              : (email?.value ?? ''),
-                          style: (email == null || email?.isEmpty == true)
-                              ? context.textTheme.labelLarge?.copyWith(
-                                  fontStyle: .italic,
-                                )
-                              : context.textTheme.bodyLarge,
-                        ),
-                      ),
-                      IconButton.filled(
-                        onPressed: (email == null || email?.isEmpty == true)
-                            ? null
-                            : () {
-                                if (email case TeamContactEmail email) {
-                                  BlocProvider.of<UrlLauncherBloc>(
-                                    context,
-                                  ).add(
-                                    .onLaunchUrl(
-                                      Uri(
-                                        scheme: 'mailto',
-                                        path: email.value,
-                                      ),
-                                    ),
-                                  );
-                                }
-                              },
-                        icon: const Icon(Icons.email_rounded),
-                      ),
-                    ],
+                  IconButton.filled(
+                    onPressed: (phone == null || phone?.isEmpty == true)
+                        ? null
+                        : () {
+                            if (phone case TeamContactPhone phone) {
+                              BlocProvider.of<UrlLauncherBloc>(
+                                context,
+                              ).add(
+                                .onLaunchUrl(
+                                  Uri(scheme: 'tel', path: phone.value),
+                                ),
+                              );
+                            }
+                          },
+                    icon: const Icon(Icons.phone_rounded),
                   ),
                 ],
               ),
-            ),
+              Row(
+                spacing: EikeTheme.horizontalComponentSpacingMedium,
+                children: [
+                  Expanded(
+                    child: Text(
+                      (email == null || email!.isEmpty)
+                          ? 'Keine Email hinterlegt'
+                          : (email?.value ?? ''),
+                      style: (email == null || email?.isEmpty == true)
+                          ? context.textTheme.labelLarge?.copyWith(
+                              fontStyle: .italic,
+                            )
+                          : context.textTheme.bodyLarge,
+                    ),
+                  ),
+                  IconButton.filled(
+                    onPressed: (email == null || email?.isEmpty == true)
+                        ? null
+                        : () {
+                            if (email case TeamContactEmail email) {
+                              BlocProvider.of<UrlLauncherBloc>(
+                                context,
+                              ).add(
+                                .onLaunchUrl(
+                                  Uri(
+                                    scheme: 'mailto',
+                                    path: email.value,
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                    icon: const Icon(Icons.email_rounded),
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
