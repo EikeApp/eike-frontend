@@ -14,10 +14,7 @@ class const EikeDatabaseProvider({
     return BlocProvider(
       create: (context) {
         return EikeDatabaseProviderBloc(
-          EikeDatabaseProviderRepositoryImpl(
-            RepositoryProvider.of(context),
-            RepositoryProvider.of(context),
-          ),
+          const EikeDatabaseProviderRepositoryImpl(),
           RepositoryProvider.of(context),
         )..add(const .onSetup());
       },

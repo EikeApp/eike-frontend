@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:eike_app/service_app_info/data/repositories/app_info_repository_impl.dart';
 import 'package:eike_app/service_app_info/domain/repositories/app_info_repository.dart';
 import 'package:eike_app/service_design/theming/eike_theme.dart';
@@ -27,12 +26,9 @@ Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  const secureStorage = FlutterSecureStorage();
-
   runApp(
     MultiRepositoryProvider(
       providers: [
-        RepositoryProvider.value(value: secureStorage),
         RepositoryProvider.value(value: EikeLogger.pretty()),
         RepositoryProvider<AppInfoRepository>.value(
           value: AppInfoRepositoryImpl(),
