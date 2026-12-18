@@ -21,9 +21,7 @@ val hasSigning = listOf("keyAlias", "keyPassword", "storeFile", "storePassword")
 
 android {
     namespace = "app.eike"
-    // flutter_secure_storage requires compileSdk 37; flutter.compileSdkVersion
-    // currently resolves to 36, so it is overridden explicitly here.
-    compileSdk = 37
+    compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

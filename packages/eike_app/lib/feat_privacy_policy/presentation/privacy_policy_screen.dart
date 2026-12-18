@@ -49,7 +49,7 @@ const String _privacyHtml = '''
 
   <h3>Vorsätze</h3>
   <p><strong>Beschreibung:</strong> Nutzende der App können eigene Verhaltensvorsätze in Textform in Freitextfelder schreiben. Die Angabe von Daten sind freiwillig.</p>
-  <p><strong>Speicherung:</strong> Die angegebenen Daten werden ausschließlich auf dem Endgerät in einer verschlüsselten Datenbank gespeichert und nicht an Dritte oder weitere Systeme übertragen.</p>
+  <p><strong>Speicherung:</strong> Die angegebenen Daten werden ausschließlich auf dem Endgerät in einer lokalen Datenbank gespeichert und nicht an Dritte oder weitere Systeme übertragen.</p>
   <p><strong>Veränderung:</strong> Die angegebenen Daten können jederzeit durch den Nutzenden oder die Nutzende verändert werden.</p>
   <p><strong>Löschung:</strong> Die angegebenen Daten bleiben so lange auf dem Gerät gespeichert, bis:</p>
   <ul>
@@ -61,7 +61,7 @@ const String _privacyHtml = '''
   <h3>Welche Speicherorte nutzen wir wofür?</h3>
   <p>Wir verarbeiten und speichern Ihre Daten ausschließlich lokal auf Ihrem Endgerät. Dabei setzen wir je nach Zweck unterschiedliche, geräteinterne Speicherbereiche ein. Eine Übertragung an eigene Server oder in eine Cloud findet in der aktuellen Implementierung nicht statt.</p>
 
-  <h3>1) Verschlüsselte App-Datenbank</h3>
+  <h3>1) App-Datenbank</h3>
   <p><strong>Zweck</strong></p>
   <ul><li>Speicherung der von Ihnen eingegebenen Inhalte</li></ul>
   <p><strong>Welche Daten?</strong></p>
@@ -72,27 +72,15 @@ const String _privacyHtml = '''
   <p><strong>Technische Umsetzung (Packages)</strong></p>
   <ul>
     <li>Drift: https://pub.dev/packages/drift</li>
-    <li>SQLCipher: https://pub.dev/packages/sqlcipher_flutter_libs</li>
     <li>SQLite3 (FFI): https://pub.dev/packages/sqlite3</li>
   </ul>
   <p><strong>Schutz und Zugriff</strong></p>
   <ul>
-    <li>Speicherung erfolgt verschlüsselt in einer lokalen Datenbank (SQLCipher)</li>
+    <li>Speicherung erfolgt in einer lokalen Datenbank im geschützten, nur für die App zugänglichen Speicherbereich des Betriebssystems (App-Sandbox)</li>
     <li>Zugriff ausschließlich innerhalb der App</li>
   </ul>
 
-  <h3>2) Keychain/Keystore</h3>
-  <p><strong>Zweck</strong></p>
-  <ul><li>Ablage von Sicherheits- und Konfigurationsdaten</li></ul>
-  <p><strong>Welche Daten?</strong></p>
-  <ul>
-    <li>Technischer Schlüssel zur Entschlüsselung der lokalen Datenbank</li>
-  </ul>
-  <p><strong>Technische Umsetzung (Package)</strong></p>
-  <ul><li>flutter_secure_storage: https://pub.dev/packages/flutter_secure_storage</li></ul>
-  <p><strong>Hinweis:</strong> Auf iOS können Keychain-Einträge eine Deinstallation ggf. überdauern; die App setzt Konfigurationswerte beim ersten Start nach Neuinstallation auf Standardwerte zurück.</p>
-
-  <h3>3) Technischer Marker für Initialisierung</h3>
+  <h3>2) Technischer Marker für Initialisierung</h3>
   <p><strong>Zweck</strong></p>
   <ul><li>Technische Initialisierung (Erkennen des ersten Starts nach Installation)</li></ul>
   <p><strong>Welche Daten?</strong></p>
@@ -102,11 +90,11 @@ const String _privacyHtml = '''
 
   <h2>Löschkonzept</h2>
   <p>In der App gibt es „Alle Daten löschen": entfernt die in Drift gespeicherten Inhalte (Kontaktdaten + Tipps/Notizen).</p>
-  <p>Bei Deinstallation werden DB-Dateien in der App-Sandbox entfernt. Secure-Storage Einträge können auf iOS ggf. bestehen bleiben (wird durch First-run Reset auf Default zurückgeführt).</p>
+  <p>Bei Deinstallation werden DB-Dateien in der App-Sandbox entfernt.</p>
 
   <h3>Kontaktdaten eines PSNV-Teams</h3>
   <p><strong>Beschreibung:</strong> Nutzende der App können Kontaktdaten zu ihrem zuständigen PSNV-Team eintragen. Die Angabe von Daten sind freiwillig.</p>
-  <p><strong>Speicherung:</strong> Ausschließlich lokal auf dem Endgerät in einer verschlüsselten Datenbank.</p>
+  <p><strong>Speicherung:</strong> Ausschließlich in einer lokalen Datenbank auf dem Endgerät.</p>
   <p><strong>Veränderung:</strong> Jederzeit durch den Nutzenden möglich.</p>
   <p><strong>Löschung:</strong> Die Daten bleiben gespeichert bis:</p>
   <ul>
